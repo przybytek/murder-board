@@ -4,6 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Murder Board</title>
+    <!-- Visit counter for przybytek.com/stats: one request per browser session
+         to the shared counter there. No cookies or identifiers are sent or kept,
+         only a count. Only the live site counts, not local dev. -->
+    <script>
+      (function () {
+        if (location.hostname !== 'murder-board.przybytek.com') return
+        try {
+          if (sessionStorage.getItem('visit-counted')) return
+          sessionStorage.setItem('visit-counted', '1')
+        } catch (e) {}
+        fetch('https://przybytek.com/api/hit?site=murder-board', { mode: 'no-cors', keepalive: true }).catch(
+          function () {},
+        )
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
